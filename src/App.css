@@ -1,0 +1,15 @@
+/* css for marking task as completed */
+
+
+.completed p .name {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.completed {
+  opacity: 0.6;
+}
+
+.showTask ul li p {
+  cursor: pointer;
+}

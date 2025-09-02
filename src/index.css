@@ -1,0 +1,304 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css');
+
+/* Basic Styles */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Align to the top */
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.App {
+  width: 100%;
+  max-width: 800px; /* Max width for the app container */
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* --- Header Component --- */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.logo h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: #1a73e8; /* Google Blue */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  margin: 0;
+}
+
+/* --- AddTask Component --- */
+.addTask {
+  margin-bottom: 40px;
+}
+
+.addTask form {
+  display: flex;
+  gap: 15px;
+}
+
+.addTask input[type='text'] {
+  flex-grow: 1;
+  padding: 12px 18px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1.1em;
+  color: #333;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.addTask input[type='text']::placeholder {
+  color: #999;
+}
+
+.addTask input[type='text']:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+}
+
+.addTask button {
+  padding: 12px 25px;
+  background-color: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.addTask button:hover {
+  background-color: #155bb5;
+  transform: translateY(-2px);
+}
+
+.addTask button:active {
+  transform: translateY(0);
+}
+
+/* --- ShowTask Component --- */
+.showTask {
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.showTask .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.showTask .head .title {
+  font-size: 1.5em;
+  font-weight: 600;
+  color: #333;
+  margin-right: 10px;
+}
+
+.showTask .head .count {
+  background-color: #e8f0fe; /* Light Google Blue */
+  color: #1a73e8;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.showTask .clearAll {
+  padding: 8px 18px;
+  background-color: #dc3545; /* Bootstrap Danger */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.showTask .clearAll:hover {
+  background-color: #c82333;
+  transform: translateY(-1px);
+}
+
+.showTask .clearAll:active {
+  transform: translateY(0);
+}
+
+.showTask ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.showTask ul li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  padding: 15px 20px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.showTask ul li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.showTask ul li.completed {
+  background-color: #e6ffe6; /* Light green for completed tasks */
+  opacity: 0.8;
+}
+
+.showTask ul li.completed .name {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.showTask ul li p {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-grow: 1;
+  cursor: pointer; /* Indicate it's clickable for toggling */
+  margin: 0; /* Remove default paragraph margin */
+}
+
+.showTask .name {
+  font-size: 1.1em;
+  font-weight: 500;
+  color: #333;
+}
+
+.showTask .time {
+  font-size: 0.85em;
+  color: #777;
+  white-space: nowrap; /* Prevent time from wrapping */
+}
+
+.showTask ul li .bi {
+  font-size: 1.2em; /* Adjust icon size */
+  cursor: pointer;
+  margin-left: 15px; /* Spacing between icons and text */
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.showTask ul li .bi-pencil-square {
+  color: #ffc107; /* Bootstrap Warning Yellow */
+}
+
+.showTask ul li .bi-pencil-square:hover {
+  color: #e0a800;
+  transform: scale(1.1);
+}
+
+.showTask ul li .bi-trash {
+  color: #dc3545; /* Bootstrap Danger Red */
+}
+
+.showTask ul li .bi-trash:hover {
+  color: #c82333;
+  transform: scale(1.1);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  .addTask form {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .addTask button {
+    width: 100%;
+  }
+
+  .showTask ul li {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .showTask ul li p {
+    flex-basis: 100%; /* Make text content take full width */
+  }
+
+  .showTask .time {
+    text-align: left; /* Align time to left on smaller screens */
+  }
+
+  .showTask ul li .bi {
+    margin-left: 10px; /* Adjust spacing between icons */
+  }
+}
+
+@media (max-width: 480px) {
+  .logo h1 {
+    font-size: 2em;
+  }
+
+  .showTask .head .title {
+    font-size: 1.2em;
+  }
+
+  .addTask input[type='text'],
+  .addTask button {
+    font-size: 1em;
+    padding: 10px 15px;
+  }
+
+  .showTask .clearAll {
+    font-size: 0.85em;
+    padding: 6px 12px;
+  }
+
+  .showTask .name {
+    font-size: 1em;
+  }
+
+  .showTask .time {
+    font-size: 0.8em;
+  }
+}
